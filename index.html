@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light"><title>Kunky Admin</title><style>:root{--ink:#192b29;--muted:#536760;--line:#d7dfd9;--paper:#f6f8f3;--forest:#154a3b;--lime:#c6e897;--white:#fff;--danger:#993e37;font:15px/1.5 "DM Sans",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.56;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #39765e;outline-offset:3px}h1,h2,h3,p{margin:0}a{color:var(--forest)}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.layout{min-height:100vh;display:grid;grid-template-columns:232px minmax(0,1fr)}.rail{background:#173f35;color:#ecf2e7;padding:35px 19px;display:flex;flex-direction:column;gap:34px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:21px;letter-spacing:-.7px}.mark{width:34px;height:34px;border-radius:9px;background:var(--lime);color:var(--forest);display:grid;place-items:center;font-weight:900;font-size:24px;font-style:italic}.rail nav{display:grid;gap:7px}.nav{background:none;color:inherit;border:0;display:flex;gap:12px;align-items:center;text-align:left;padding:11px 13px;border-radius:7px}.nav:hover{background:#245144}.nav.sel{background:#315a49;color:#e2f7c5;font-weight:650}.rail .foot{margin-top:auto;border-top:1px solid #46645b;padding-top:20px}.me{display:flex;gap:10px;align-items:center}.me small{display:block;color:#c4d4cc}.me button{margin-left:auto;background:none;color:inherit;border:0}.main{padding:38px clamp(18px,4vw,66px) 60px;max-width:1400px;width:100%;margin:0 auto}.crumb{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin-bottom:36px}.demo{border-radius:20px;background:#e4ecd9;padding:4px 10px;color:#3b583f;font-size:12px;font-weight:650}.title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}.title h1,.auth h1{font-size:clamp(34px,4.2vw,56px);line-height:1.06;letter-spacing:-2px}.title p,.sub{color:var(--muted);margin-top:9px}.btn{border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);padding:9px 14px;font-weight:620;display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none}.btn:hover{background:#edf2e9}.primary{background:var(--forest);border-color:var(--forest);color:white}.primary:hover{background:#206149}.danger{color:var(--danger)}.icon{display:inline-flex;align-items:center;justify-content:center}.icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.panel{border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden}.bar{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.search{display:flex;align-items:center;gap:8px;background:#f7f9f5;border:1px solid var(--line);border-radius:7px;padding:7px 10px}.search input{border:0;background:transparent;outline:0;min-width:0;width:180px}.filters{display:flex;gap:4px;flex-wrap:wrap}.filter{background:transparent;border:0;border-radius:6px;padding:6px 10px;color:var(--muted)}.filter[aria-pressed=true]{background:#e9efe3;color:var(--forest);font-weight:650}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}th{background:#f2f5ef;color:var(--muted);font-size:12px;font-weight:650}th,td{padding:13px 16px;border-top:1px solid #e1e6e0}tbody tr:hover{background:#f8faf6}.person{border:0;background:none;display:flex;align-items:center;gap:10px;text-align:left;padding:1px 0;color:var(--ink);font-weight:670}.avatar{width:34px;height:34px;border-radius:10px;display:inline-grid;place-items:center;background:#e6ecdf;color:#37583f;font-weight:680}.av1{background:#e0e8ee;color:#395975}.av2{background:#f3e4d6;color:#76563c}.av3{background:#eae3f0;color:#69537c}.av4{background:#e6e9d1;color:#60682d}.status{display:inline-flex;align-items:center;gap:6px;font-size:13px}.dot{height:7px;width:7px;background:#8c9990;border-radius:20px}.Active .dot{background:#3d865a}.Awaiting .dot{background:#c19139}.Disabled .dot{background:#a56f65}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{font-size:12px;padding:2px 7px;border:1px solid #dee6dc;border-radius:5px;color:#3e5648}.row-open{border:0;background:none;color:var(--muted);padding:6px}.empty{padding:32px;text-align:center;color:var(--muted)}.muted{color:var(--muted)}.auth{max-width:450px;margin:8vh auto;padding:24px}.auth .brand{margin-bottom:38px}.auth .panel{padding:22px;margin-top:22px}.stack{display:grid;gap:16px}.stack label{display:grid;gap:5px;font-weight:600}.input{width:100%;border:1px solid #bac9bf;background:white;border-radius:7px;padding:10px 12px;color:var(--ink)}.checks{border:0;padding:0;margin:0}.checks legend{font-weight:640;margin-bottom:6px}.checks label{display:flex;align-items:center;gap:9px;font-weight:500}.checks input{width:16px;height:16px;accent-color:var(--forest)}dialog{border:1px solid var(--line);border-radius:14px;padding:24px;max-width:min(480px,calc(100% - 24px));width:460px;color:var(--ink);max-height:90vh;overflow:auto}dialog::backdrop{background:#102b2359}dialog header{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:18px}dialog h2{font-size:26px;letter-spacing:-.9px}.close{background:none;border:0;color:#536760;font-size:22px;padding:0 5px}.actions{display:flex;gap:8px;flex-wrap:wrap}.message{color:#89382d;background:#fff0e8;border-radius:7px;padding:10px}.notice{background:#eaf2e1;color:#33543e;border-radius:7px;padding:10px}.activity{list-style:none;margin:0;padding:0}.activity li{padding:14px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.activity li:first-child{border:0}.activity small{color:var(--muted)}.kv{display:grid;grid-template-columns:100px 1fr;gap:6px;margin:0}.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}.section{border-top:1px solid var(--line);padding-top:14px}.note{font-size:13px;color:var(--muted)}.tool-list{display:grid;gap:8px}.owner{color:var(--muted);font-size:12px;font-weight:500}.result{background:#f2f5ef;padding:12px;border-radius:7px;overflow-wrap:anywhere}.hero-panel{margin-top:16px;padding:20px}.blocklink{display:block;margin-top:12px}.top-note{margin-bottom:12px}
+@media(max-width:850px){.layout{grid-template-columns:170px minmax(0,1fr)}.rail{padding:24px 12px}.main{padding:25px 15px}.bar{padding:12px}.brand{font-size:18px}th,td{padding:10px}.crumb{margin-bottom:25px}}
+@media(max-width:630px){.layout{display:block}.rail{padding:12px 16px;display:flex;flex-direction:row;flex-wrap:wrap;gap:12px;align-items:center}.rail nav{display:flex;gap:2px;order:3;flex-basis:100%}.rail .foot{margin:0 0 0 auto;padding:0;border:0}.me small,.me>.avatar{display:none}.me{font-size:13px}.nav{padding:5px 9px}.title{align-items:center}.main{padding:20px 13px}.crumb{margin-bottom:18px}.bar{gap:8px}.search{width:100%}.filters{font-size:13px}.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){display:none}.title p{font-size:13px}.auth{margin:3vh auto}.activity li{display:grid;gap:2px}}
+</style></head>
+<body><div id="app"></div><dialog id="dialog" aria-labelledby="dialog-title"></dialog><div id="announcer" class="sr" aria-live="polite"></div><script>const CONFIG={"ready":true,"endpoint":"https://hdppbnobyrmxelgatuna.supabase.co/functions/v1/kunky-accounts","tools":{"economy":"https://oarandz.github.io/kunkycentral/","calendar":"https://oarandz.github.io/kunkycalendar/","cinema":"https://oarandz.github.io/kunkyfilmplan/"},"mode":"live"};
+const TOOL_NAMES = {
+  cinema: "Cinema",
+  economy: "Economy",
+  calendar: "Calendar",
+};
+const allTools = Object.keys(TOOL_NAMES);
+const b64 = (bytes) =>
+  btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_")
+    .replace(/=+$/, "");
+const randomCode = () => b64(crypto.getRandomValues(new Uint8Array(32)));
+const hashText = async (s) =>
+  b64(
+    new Uint8Array(
+      await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)),
+    ),
+  );
+
+const app = document.querySelector("#app"),
+  dialog = document.querySelector("#dialog");
+const esc = (v) =>
+  String(v ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[c]),
+  );
+const icons = {
+  people:
+    '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  apps:
+    '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  exit: '<path d="M10 4H4v16h6m-1-8h11m-4-4 4 4-4 4"/>',
+  search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  next: '<path d="m9 5 7 7-7 7"/>',
+};
+const icon = (k) =>
+  '<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24">' + icons[k] +
+  "</svg></span>";
+const brand = () =>
+  '<div class="brand"><span class="mark" aria-hidden="true">K</span>Kunky Admin</div>';
+const btn = (action, text, style = "", attrs = "") =>
+  '<button type="button" class="btn ' + style + '" data-act="' + action + '" ' +
+  attrs + ">" + text + "</button>";
+const field = (label, name, type = "text", value = "", attrs = "") =>
+  "<label>" + label + '<input class="input" name="' + name + '" type="' + type +
+  '" value="' + esc(value) + '" ' + attrs + "></label>";
+const notice = (text) =>
+  '<div class="notice" role="status">' + esc(text) + "</div>";
+const toolsChecks = (vals = []) =>
+  '<fieldset class="checks"><legend>Tool access</legend>' + allTools.map((k) =>
+    '<label><input type="checkbox" name="tools" value="' + k + '" ' +
+    (vals.includes(k) ? "checked" : "") + ">" + TOOL_NAMES[k] + "</label>"
+  ).join("") + "</fieldset>";
+const chips = (x) =>
+  '<div class="chips">' + (x.length
+    ? x.map((k) =>
+      '<span class="chip">' + esc(TOOL_NAMES[k]) + "</span>"
+    ).join("")
+    : '<span class="muted">None</span>') +
+  "</div>";
+const badge = (s) =>
+  '<span class="status ' + esc(s.split(" ")[0]) +
+  '"><span class="dot"></span>' + esc(s) + "</span>";
+const sessionKey = "kunky." + CONFIG.mode + ".central.v1";
+let session,
+  info,
+  directory = { people: [], events: [] },
+  view = "people",
+  filter = "All",
+  query = "",
+  focusId = null,
+  tool = null,
+  linkResult = null,
+  formOp = null,
+  message = "";
+let recovery = new URLSearchParams(location.hash.slice(1)).get("recover");
+if (recovery) {
+  try {
+    history.replaceState(null, "", location.pathname + location.search);
+  } catch {}
+}
+const params = new URLSearchParams(location.search),
+  wanted = params.get("site"),
+  challenge = params.get("challenge");
+const demo = CONFIG.mode === "demo";
+const apiDemo = demo ? createDemoApi(localStorage, location.href) : null;
+function readSession() {
+  try {
+    return JSON.parse(localStorage.getItem(sessionKey) || "null");
+  } catch {
+    return null;
+  }
+}
+function keep(s) {
+  session = s;
+  if (s) localStorage.setItem(sessionKey, JSON.stringify(s));
+  else localStorage.removeItem(sessionKey);
+}
+async function remote(op, data = {}, s = session) {
+  const headers = { "content-type": "application/json" };
+  if (s?.access) {
+    headers.authorization = "Bearer " + s.access;
+    headers["x-kunky-central"] = s.central;
+  }
+  let response;
+  try {
+    response = await fetch(CONFIG.endpoint, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ op, ...data }),
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      cache: "no-store",
+    });
+  } catch {
+    throw Error("The account service could not be reached. Try again.");
+  }
+  const reply = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw Object.assign(
+      Error(
+        reply.error || "The account service could not complete the request.",
+      ),
+      { status: response.status },
+    );
+  }
+  return reply;
+}
+async function api(op, data = {}) {
+  if (demo) return apiDemo(op, data, session);
+  if (
+    session && op !== "login" && op !== "setPassword" &&
+    session.expires < Date.now() / 1000 + 45
+  ) {
+    const renew = async () => {
+      const current = readSession();
+      if (!current) {
+        throw Object.assign(Error("Please sign in again."), { status: 401 });
+      }
+      if (current.expires >= Date.now() / 1000 + 45) {
+        session = current;
+        return;
+      }
+      keep(
+        await remote("refresh", {
+          refresh: current.refresh,
+          central: current.central,
+        }, null),
+      );
+    };
+    if (navigator.locks) {
+      await navigator.locks.request("kunky-central-refresh", renew);
+    } else await renew();
+  }
+  return remote(op, data);
+}
+async function refresh() {
+  session = readSession();
+  if (recovery) {
+    renderAuth(
+      "Choose a password",
+      '<form class="stack" data-form="password">' +
+        field(
+          "New password",
+          "password",
+          "password",
+          "",
+          "required minlength=12 maxlength=72 autocomplete=new-password",
+        ) +
+        field(
+          "Confirm password",
+          "again",
+          "password",
+          "",
+          "required autocomplete=new-password",
+        ) + '<span class="note">Use at least 12 characters.' +
+        (demo ? " Use a practice password." : "") +
+        '</span><button class="btn primary">Save password</button></form>',
+    );
+    return;
+  }
+  if (!demo && (!CONFIG.endpoint || !CONFIG.ready)) {
+    renderAuth(
+      "Account service setup",
+      "<p>The administrator needs to connect this site to its account service.</p>",
+    );
+    return;
+  }
+  if (!session) {
+    login();
+    return;
+  }
+  try {
+    info = await api("session");
+    if (wanted && challenge && !demo) {
+      const result = await api("handoff", { site: wanted, challenge });
+      const dest = new URL(result.url);
+      dest.hash = new URLSearchParams({ kunky_code: result.code }).toString();
+      location.replace(dest);
+      return;
+    }
+    if (info.admin) directory = await api("list");
+    else {
+      directory = { people: [], events: [] };
+      view = "tools";
+    }
+    if (tool) {
+      await openTool(tool);
+      return;
+    }
+    render();
+  } catch (e) {
+    if (e.status === 401) {
+      keep(null);
+      login();
+    } else {renderAuth(
+        "Account unavailable",
+        "<p>" + esc(e.message) + '</p><div class="actions">' +
+          btn("retry", "Retry") + btn("logout", "Sign out") + "</div>",
+      );}
+  }
+}
+function renderAuth(h, body) {
+  app.innerHTML = '<main class="auth">' + brand() +
+    '<div class="crumb" style="margin:18px 0">' +
+    (demo ? '<span class="demo">Practice workspace</span>' : "") +
+    "</div><h1>" + esc(h) + '</h1><section class="panel stack">' +
+    (message ? notice(message) : "") + body + "</section></main>";
+  message = "";
+}
+function login() {
+  renderAuth(
+    "Sign in",
+    '<form class="stack" data-form="login">' +
+      field(
+        "Username or email",
+        "login",
+        "text",
+        "",
+        "autocomplete=username required",
+      ) +
+      field(
+        "Password",
+        "password",
+        "password",
+        "",
+        "autocomplete=current-password required",
+      ) +
+      '<button class="btn primary">Sign in</button><span class="note">Forgotten your password? Ask Owen for a reset link.</span></form>' +
+      (demo
+        ? '<div class="section stack">' +
+          btn("demo-owner", "Open as practice Owen") +
+          '<small class="note">Practice member: mira / practice-member. Use fictional details in this workspace.</small></div>'
+        : ""),
+  );
+}
+function nav(k, label, ic) {
+  return '<button class="nav ' + (view === k ? "sel" : "") +
+    '" data-act="nav" data-key="' + k + '" ' +
+    (view === k ? 'aria-current="page"' : "") + ">" + icon(ic) + label +
+    "</button>";
+}
+function render() {
+  const title = view === "people"
+    ? "People"
+    : view === "activity"
+    ? "Activity"
+    : "My tools";
+  const copy = view === "people"
+    ? "Manage accounts and access across your Kunky sites."
+    : view === "activity"
+    ? "Recent account changes."
+    : "Signed in as " + info.name + ".";
+  app.innerHTML = '<div class="layout"><aside class="rail">' + brand() +
+    '<nav aria-label="Kunky account">' +
+    (info.admin
+      ? nav("people", "People", "people") + nav("activity", "Activity", "clock")
+      : "") +
+    nav("tools", "My tools", "apps") +
+    '</nav><div class="foot"><div class="me"><span class="avatar">' +
+    esc(info.name[0]) + "</span><div>" + esc(info.name) + "<small>" +
+    (info.admin ? "Administrator" : "Member") +
+    '</small></div><button title="Sign out" aria-label="Sign out" data-act="logout">' +
+    icon("exit") +
+    '</button></div></div></aside><main class="main"><div class="crumb"><span>Kunky Systems &nbsp;/&nbsp; ' +
+    (info.admin ? "Administration" : "Account") + "</span>" +
+    (demo ? '<span class="demo">Practice workspace</span>' : "") +
+    '</div><div class="title"><div><h1>' + title + "</h1><p>" + esc(copy) +
+    "</p></div>" +
+    (view === "people"
+      ? btn("add", icon("plus") + "Add person", "primary")
+      : "") +
+    '</div><div id="mainbody"></div></main></div>';
+  const body = document.querySelector("#mainbody");
+  if (view === "people") {
+    body.innerHTML =
+      '<section class="panel"><div class="bar"><div class="filters">' +
+      ["All", "Active", "Awaiting setup", "Disabled"].map((k) =>
+        '<button class="filter" data-act="filter" data-key="' + k +
+        '" aria-pressed="' + (filter === k) + '">' + k + "</button>"
+      ).join("") + '</div><label class="search">' + icon("search") +
+      '<input aria-label="Search people" id="search" placeholder="Search people" value="' +
+      esc(query) +
+      '"></label></div><div id="rows" class="table-wrap"></div></section>';
+    renderRows();
+  } else if (view === "activity") {
+    body.innerHTML = '<section class="panel">' + (directory.events.length
+      ? '<ul class="activity">' + directory.events.map((e) =>
+        "<li><div><strong>" + esc(e.action) + "</strong> · " +
+        esc(
+          directory.people.find((x) =>
+            x.id === e.person_id
+          )?.name || "Person",
+        ) + "</div><small>" +
+        esc(new Date(e.happened_at).toLocaleString("en-GB")) + "</small></li>"
+      ).join("") + "</ul>"
+      : '<div class="empty">Account changes will appear here.</div>') +
+      "</section>";
+  } else {body.innerHTML =
+      '<section class="panel hero-panel stack"><div class="tool-list">' +
+      (info.tools.length
+        ? info.tools.map((k) =>
+          btn("tool", TOOL_NAMES[k], "", 'data-key="' + k + '"')
+        ).join("")
+        : "No tools are assigned yet.") +
+      "</div></section>";}
+}
+function renderRows() {
+  const rows = directory.people.filter((p) =>
+    (filter === "All" || p.status === filter) &&
+    [p.name, p.email, p.username].some((x) =>
+      String(x || "").toLowerCase().includes(query.toLowerCase())
+    )
+  );
+  document.querySelector("#rows").innerHTML =
+    '<table><thead><tr><th>Person</th><th>Status</th><th>Tool access</th><th><span class="sr">Details</span></th></tr></thead><tbody>' +
+    rows.map((p) => {
+      const id = 'data-id="' + esc(p.id) + '"';
+      return '<tr><td><button class="person" data-act="detail" ' + id +
+        '><span class="avatar av' + (p.name.charCodeAt(0) % 5) + '">' +
+        esc(p.name[0]) + "</span><span>" + esc(p.name) +
+        (p.id === directory.self ? ' <span class="owner">· You</span>' : "") +
+        "</span></button></td><td>" + badge(p.status) + "</td><td>" +
+        chips(p.tools) +
+        '</td><td><button class="row-open" aria-label="Manage ' + esc(p.name) +
+        '" data-act="detail" ' + id + ">" + icon("next") +
+        "</button></td></tr>";
+    }).join("") + "</tbody></table>" +
+    (rows.length ? "" : '<div class="empty">No matching people.</div>');
+}
+function modal(title, html) {
+  dialog.innerHTML = '<header><h2 id="dialog-title">' + esc(title) +
+    '</h2><button class="close" data-act="close" aria-label="Close">×</button></header><div class="stack">' +
+    html + "</div>";
+  if (!dialog.open) dialog.showModal();
+}
+const current = () => directory.people.find((p) => p.id === focusId);
+function details(id) {
+  focusId = id;
+  const p = current();
+  if (!p) return;
+  let body = badge(p.status) + '<dl class="kv"><dt>Username</dt><dd>' +
+    esc(p.username || "Unassigned") + "</dd><dt>Email</dt><dd>" +
+    esc(p.email || "Unassigned") +
+    '</dd></dl><div class="section stack"><strong>Tool access</strong>' +
+    chips(p.tools) + btn("edit-access", "Change access") + "</div>";
+  if (Object.keys(p.profiles || {}).length) {
+    body +=
+      '<div class="section"><strong>Linked profiles</strong><p class="note">' +
+      esc(Object.keys(p.profiles).map((k) => TOOL_NAMES[k] || k).join(", ")) +
+      "</p></div>";
+  }
+  if (p.id !== directory.self) {
+    body += '<div class="section actions">' + (p.status === "Active"
+      ? btn("reset", "Create reset link")
+      : p.status === "Disabled"
+      ? ""
+      : btn(
+        "setup",
+        p.status === "Awaiting setup"
+          ? "Replace setup link"
+          : "Set up account",
+        "primary",
+      )) +
+      btn(
+        p.status === "Disabled" ? "enable" : "disable",
+        p.status === "Disabled" ? "Reactivate" : "Disable account",
+        "danger",
+      ) + "</div>";
+  }
+  modal(p.name, body);
+}
+const confirmOwner = () =>
+  field(
+    demo ? "Practice admin password" : "Your password",
+    "confirmPassword",
+    "password",
+    demo ? "practice-owner" : "",
+    "autocomplete=current-password required",
+  );
+function showForm(op) {
+  const p = current();
+  formOp = op;
+  const titles = {
+    add: "Add person",
+    access: "Change tool access",
+    setup: "Set up account",
+    reset: "Create reset link",
+    disable: "Disable account",
+    enable: "Reactivate account",
+  };
+  let body = op === "add"
+    ? field("Display name", "name", "text", "", "required maxlength=90") +
+      toolsChecks()
+    : op === "access"
+    ? toolsChecks(p.tools)
+    : "";
+  if (op === "setup" && (!p.username || !p.email)) {
+    body += field(
+      "Username",
+      "username",
+      "text",
+      p.username || "",
+      'required minlength=3 maxlength=40 pattern="[a-zA-Z0-9][a-zA-Z0-9._\\-]*"',
+    ) +
+      field("Email", "email", "email", p.email || "", "required maxlength=254");
+  }
+  if (op === "reset" || op === "setup") {
+    body += '<p class="note">You’ll get a private link for ' + esc(p.name) +
+      ". They’ll choose their own password. No email is sent.</p>";
+  }
+  if (op === "disable") {
+    body += "<p>" + esc(p.name) +
+      " will lose access. Their history stays linked to their account.</p>";
+  }
+  if (op === "enable") {
+    body += "<p>Restore " + esc(p.name) + "’s assigned access.</p>";
+  }
+  body += confirmOwner() + '<div class="actions"><button class="btn primary">' +
+    ({
+      add: "Add person",
+      access: "Save access",
+      setup: "Create setup link",
+      reset: "Create reset link",
+      disable: "Disable account",
+      enable: "Reactivate",
+    })[op] + "</button>" + btn("close", "Cancel") + "</div>";
+  modal(
+    titles[op],
+    '<form class="stack" data-form="admin"><input type="hidden" name="requestId" value="' +
+      crypto.randomUUID() + '">' + body + "</form>",
+  );
+}
+async function openTool(k) {
+  if (!allTools.includes(k)) return;
+  if (!demo) {
+    const url = CONFIG.tools[k];
+    if (!url) throw Error("This tool has not been connected yet.");
+    location.assign(url);
+    return;
+  }
+  const v = await api("viewer", { site: k });
+  tool = k;
+  render();
+  document.querySelector("#mainbody").innerHTML =
+    '<section class="panel hero-panel stack"><h2>' + esc(TOOL_NAMES[k]) +
+    "</h2><p>Signed in as <strong>" + esc(v.name) +
+    '</strong>.</p><p class="note">Practice view · uses your current Kunky account.</p><div>' +
+    btn("back-tools", "Back to My tools") + "</div></section>";
+}
+function showError(where, e) {
+  const old = where.querySelector(".message");
+  if (old) old.remove();
+  const el = document.createElement("div");
+  el.className = "message";
+  el.setAttribute("role", "alert");
+  el.textContent = e.message || "Try again.";
+  where.prepend(el);
+}
+async function handleButton(b) {
+  const a = b.dataset.act;
+  if (a === "close") {
+    dialog.close();
+    return;
+  }
+  if (a === "retry") {
+    await refresh();
+    return;
+  }
+  if (a === "demo-owner") {
+    keep(await api("demoOwen"));
+    view = "people";
+    await refresh();
+    return;
+  }
+  if (a === "logout") {
+    try {
+      await api("logout");
+    } catch (e) {
+      if (e.status !== 401 && e.status !== 403) throw e;
+    }
+    keep(null);
+    tool = null;
+    info = null;
+    view = "people";
+    login();
+    return;
+  }
+  if (a === "nav" || a === "back-tools") {
+    view = a === "nav" ? b.dataset.key : "tools";
+    tool = null;
+    render();
+    return;
+  }
+  if (a === "tool") {
+    await openTool(b.dataset.key);
+    return;
+  }
+  if (a === "filter") {
+    filter = b.dataset.key;
+    render();
+    return;
+  }
+  if (a === "detail") {
+    details(b.dataset.id);
+    return;
+  }
+  if (a === "copy") {
+    try {
+      await navigator.clipboard.writeText(linkResult);
+      b.textContent = "Copied";
+    } catch {
+      const input = dialog.querySelector("input[readonly]");
+      input.focus();
+      input.select();
+    }
+    return;
+  }
+  if (a === "edit-access") {
+    showForm("access");
+    return;
+  }
+  if (["add", "setup", "reset", "disable", "enable"].includes(a)) showForm(a);
+}
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-act]");
+  if (!b || b.disabled) return;
+  try {
+    b.disabled = true;
+    await handleButton(b);
+  } catch (err) {
+    showError(dialog.open ? dialog : app, err);
+  } finally {
+    b.disabled = false;
+  }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.id === "search") {
+    query = e.target.value;
+    renderRows();
+  }
+});
+document.addEventListener("submit", async (e) => {
+  const f = e.target;
+  if (!f.dataset.form) return;
+  e.preventDefault();
+  const button = f.querySelector("button:not([type=button])");
+  if (button?.disabled) return;
+  if (button) button.disabled = true;
+  const fd = new FormData(f), j = Object.fromEntries(fd);
+  try {
+    if (f.dataset.form === "login") {
+      keep(await api("login", j));
+      view = "people";
+      await refresh();
+    }
+    if (f.dataset.form === "password") {
+      if (j.password !== j.again) throw Error("The passwords do not match.");
+      await api("setPassword", { code: recovery, password: j.password });
+      recovery = null;
+      keep(null);
+      message = "Your password is ready. Sign in to your Kunky account.";
+      login();
+    }
+    if (f.dataset.form === "admin") {
+      if (focusId) j.id = focusId;
+      j.tools = fd.getAll("tools");
+      const op = formOp;
+      const result = await api(op, j);
+      directory = await api("list");
+      render();
+      if (result.url) {
+        linkResult = result.url;
+        modal(
+          op === "setup" ? "Setup link ready" : "Reset link ready",
+          "<p>Share this link privately with " + esc(current()?.name) +
+            '.</p><input class="input" aria-label="Private link" readonly value="' +
+            esc(linkResult) + '"><div class="actions">' +
+            btn("copy", "Copy link", "primary") + btn("close", "Done") +
+            "</div>" + (demo
+              ? '<p class="note">Practice links work in this browser and workspace.</p>'
+              : ""),
+        );
+      } else if (op === "add") details(result.id);
+      else details(focusId);
+    }
+  } catch (err) {
+    showError(f, err);
+  } finally {
+    if (button) button.disabled = false;
+  }
+});
+dialog.addEventListener("close", () => {
+  linkResult = null;
+  dialog.innerHTML = "";
+});
+window.addEventListener("storage", (e) => {
+  if (e.key === sessionKey) {
+    if (dialog.open) dialog.close();
+    refresh();
+  }
+});
+async function start() {
+  if (
+    demo && !recovery && !readSession() &&
+    !localStorage.getItem("kunky.demo.started.v1")
+  ) {
+    keep(await api("demoOwen"));
+    localStorage.setItem("kunky.demo.started.v1", "1");
+  }
+  await refresh();
+}
+start().catch((e) =>
+  renderAuth("Workspace unavailable", "<p>" + esc(e.message) + "</p>")
+);
+</script></body></html>
