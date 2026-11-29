@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light"><title>Kunky Admin</title><style>:root{--ink:#192b29;--muted:#536760;--line:#d7dfd9;--paper:#f6f8f3;--forest:#154a3b;--lime:#c6e897;--white:#fff;--danger:#993e37;font:15px/1.5 "DM Sans",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.56;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #39765e;outline-offset:3px}h1,h2,h3,p{margin:0}a{color:var(--forest)}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.layout{min-height:100vh;display:grid;grid-template-columns:232px minmax(0,1fr)}.rail{background:#173f35;color:#ecf2e7;padding:35px 19px;display:flex;flex-direction:column;gap:34px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:21px;letter-spacing:-.7px}.mark{width:34px;height:34px;border-radius:9px;background:var(--lime);color:var(--forest);display:grid;place-items:center;font-weight:900;font-size:24px;font-style:italic}.rail nav{display:grid;gap:7px}.nav{background:none;color:inherit;border:0;display:flex;gap:12px;align-items:center;text-align:left;padding:11px 13px;border-radius:7px}.nav:hover{background:#245144}.nav.sel{background:#315a49;color:#e2f7c5;font-weight:650}.rail .foot{margin-top:auto;border-top:1px solid #46645b;padding-top:20px}.me{display:flex;gap:10px;align-items:center}.me small{display:block;color:#c4d4cc}.me button{margin-left:auto;background:none;color:inherit;border:0}.main{padding:38px clamp(18px,4vw,66px) 60px;max-width:1400px;width:100%;margin:0 auto}.crumb{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin-bottom:36px}.demo{border-radius:20px;background:#e4ecd9;padding:4px 10px;color:#3b583f;font-size:12px;font-weight:650}.title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}.title h1,.auth h1{font-size:clamp(34px,4.2vw,56px);line-height:1.06;letter-spacing:-2px}.title p,.sub{color:var(--muted);margin-top:9px}.btn{border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);padding:9px 14px;font-weight:620;display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none}.btn:hover{background:#edf2e9}.primary{background:var(--forest);border-color:var(--forest);color:white}.primary:hover{background:#206149}.danger{color:var(--danger)}.icon{display:inline-flex;align-items:center;justify-content:center}.icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.panel{border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden}.bar{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.search{display:flex;align-items:center;gap:8px;background:#f7f9f5;border:1px solid var(--line);border-radius:7px;padding:7px 10px}.search input{border:0;background:transparent;outline:0;min-width:0;width:180px}.filters{display:flex;gap:4px;flex-wrap:wrap}.filter{background:transparent;border:0;border-radius:6px;padding:6px 10px;color:var(--muted)}.filter[aria-pressed=true]{background:#e9efe3;color:var(--forest);font-weight:650}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}th{background:#f2f5ef;color:var(--muted);font-size:12px;font-weight:650}th,td{padding:13px 16px;border-top:1px solid #e1e6e0}tbody tr:hover{background:#f8faf6}.person{border:0;background:none;display:flex;align-items:center;gap:10px;text-align:left;padding:1px 0;color:var(--ink);font-weight:670}.avatar{width:34px;height:34px;border-radius:10px;display:inline-grid;place-items:center;background:#e6ecdf;color:#37583f;font-weight:680}.av1{background:#e0e8ee;color:#395975}.av2{background:#f3e4d6;color:#76563c}.av3{background:#eae3f0;color:#69537c}.av4{background:#e6e9d1;color:#60682d}.status{display:inline-flex;align-items:center;gap:6px;font-size:13px}.dot{height:7px;width:7px;background:#8c9990;border-radius:20px}.Active .dot{background:#3d865a}.Awaiting .dot{background:#c19139}.Disabled .dot{background:#a56f65}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{font-size:12px;padding:2px 7px;border:1px solid #dee6dc;border-radius:5px;color:#3e5648}.row-open{border:0;background:none;color:var(--muted);padding:6px}.empty{padding:32px;text-align:center;color:var(--muted)}.muted{color:var(--muted)}.auth{max-width:450px;margin:8vh auto;padding:24px}.auth .brand{margin-bottom:38px}.auth .panel{padding:22px;margin-top:22px}.stack{display:grid;gap:16px}.stack label{display:grid;gap:5px;font-weight:600}.input{width:100%;border:1px solid #bac9bf;background:white;border-radius:7px;padding:10px 12px;color:var(--ink)}.checks{border:0;padding:0;margin:0}.checks legend{font-weight:640;margin-bottom:6px}.checks label{display:flex;align-items:center;gap:9px;font-weight:500}.checks input{width:16px;height:16px;accent-color:var(--forest)}dialog{border:1px solid var(--line);border-radius:14px;padding:24px;max-width:min(480px,calc(100% - 24px));width:460px;color:var(--ink);max-height:90vh;overflow:auto}dialog::backdrop{background:#102b2359}dialog header{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:18px}dialog h2{font-size:26px;letter-spacing:-.9px}.close{background:none;border:0;color:#536760;font-size:22px;padding:0 5px}.actions{display:flex;gap:8px;flex-wrap:wrap}.message{color:#89382d;background:#fff0e8;border-radius:7px;padding:10px}.notice{background:#eaf2e1;color:#33543e;border-radius:7px;padding:10px}.activity{list-style:none;margin:0;padding:0}.activity li{padding:14px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.activity li:first-child{border:0}.activity small{color:var(--muted)}.kv{display:grid;grid-template-columns:100px 1fr;gap:6px;margin:0}.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}.section{border-top:1px solid var(--line);padding-top:14px}.note{font-size:13px;color:var(--muted)}.tool-list{display:grid;gap:8px}.owner{color:var(--muted);font-size:12px;font-weight:500}.result{background:#f2f5ef;padding:12px;border-radius:7px;overflow-wrap:anywhere}.hero-panel{margin-top:16px;padding:20px}.blocklink{display:block;margin-top:12px}.top-note{margin-bottom:12px}
 @media(max-width:850px){.layout{grid-template-columns:170px minmax(0,1fr)}.rail{padding:24px 12px}.main{padding:25px 15px}.bar{padding:12px}.brand{font-size:18px}th,td{padding:10px}.crumb{margin-bottom:25px}}
-@media(max-width:630px){.layout{display:block}.rail{padding:12px 16px;display:flex;flex-direction:row;flex-wrap:wrap;gap:12px;align-items:center}.rail nav{display:flex;gap:2px;order:3;flex-basis:100%}.rail .foot{margin:0 0 0 auto;padding:0;border:0}.me small,.me>.avatar{display:none}.me{font-size:13px}.nav{padding:5px 9px}.title{align-items:center}.main{padding:20px 13px}.crumb{margin-bottom:18px}.bar{gap:8px}.search{width:100%}.filters{font-size:13px}.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){display:none}.title p{font-size:13px}.auth{margin:3vh auto}.activity li{display:grid;gap:2px}}
+@media(max-width:630px){.layout{display:block}.rail{padding:12px 16px;display:flex;flex-direction:row;flex-wrap:wrap;gap:12px;align-items:center}.rail nav{display:flex;flex-wrap:wrap;gap:2px;order:3;flex-basis:100%}.rail .foot{margin:0 0 0 auto;padding:0;border:0}.me small,.me>.avatar{display:none}.me{font-size:13px}.nav{padding:5px 9px}.title{align-items:center}.main{padding:20px 13px}.crumb{margin-bottom:18px}.bar{gap:8px}.search{width:100%}.filters{font-size:13px}.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){display:none}.title p{font-size:13px}.auth{margin:3vh auto}.activity li{display:grid;gap:2px}}
 </style></head>
 <body><div id="app"></div><dialog id="dialog" aria-labelledby="dialog-title"></dialog><div id="announcer" class="sr" aria-live="polite"></div><script>const CONFIG={"ready":true,"endpoint":"https://hdppbnobyrmxelgatuna.supabase.co/functions/v1/kunky-accounts","tools":{"economy":"https://oarandz.github.io/kunkycentral/","calendar":"https://oarandz.github.io/kunkycalendar/","cinema":"https://oarandz.github.io/kunkyfilmplan/"},"mode":"live"};
 const TOOL_NAMES = {
@@ -41,6 +41,7 @@ const icons = {
   apps:
     '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   exit: '<path d="M10 4H4v16h6m-1-8h11m-4-4 4 4-4 4"/>',
+  lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
   search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   next: '<path d="m9 5 7 7-7 7"/>',
@@ -289,6 +290,8 @@ function render() {
       ? nav("people", "People", "people") + nav("activity", "Activity", "clock")
       : "") +
     nav("tools", "My tools", "apps") +
+    '<button class="nav" data-act="change-password" aria-haspopup="dialog">' +
+    icon("lock") + 'Change password</button>' +
     '</nav><div class="foot"><div class="me"><span class="avatar">' +
     esc(info.name[0]) + "</span><div>" + esc(info.name) + "<small>" +
     (info.admin ? "Administrator" : "Member") +
@@ -491,6 +494,17 @@ function showError(where, e) {
 }
 async function handleButton(b) {
   const a = b.dataset.act;
+  if (a === "change-password") {
+    modal("Change your password",
+      '<form class="stack" data-form="change-password">' +
+      field("Current password", "currentPassword", "password", "", "required autocomplete=current-password") +
+      field("New password", "password", "password", "", "required minlength=12 maxlength=72 autocomplete=new-password") +
+      field("Confirm new password", "again", "password", "", "required autocomplete=new-password") +
+      '<p class="note">Use at least 12 characters. You’ll sign in again with your new password across your Kunky sites.</p>' +
+      '<div class="actions"><button class="btn primary">Save new password</button>' +
+      btn("close", "Cancel") + '</div></form>');
+    return;
+  }
   if (a === "close") {
     dialog.close();
     return;
@@ -586,12 +600,22 @@ document.addEventListener("submit", async (e) => {
       view = "people";
       await refresh();
     }
-    if (f.dataset.form === "password") {
+    if (f.dataset.form === "password" || f.dataset.form === "change-password") {
       if (j.password !== j.again) throw Error("The passwords do not match.");
-      await api("setPassword", { code: recovery, password: j.password });
-      recovery = null;
+      if (new TextEncoder().encode(j.password).length > 72) throw Error("Your new password must be at most 72 bytes.");
+      if (f.dataset.form === "change-password") {
+        await api("changePassword", { currentPassword: j.currentPassword, password: j.password });
+        f.reset();
+        dialog.close();
+        message = "Password changed. Sign in with your new password.";
+      } else {
+        await api("setPassword", { code: recovery, password: j.password });
+        recovery = null;
+        message = "Your password is ready. Sign in to your Kunky account.";
+      }
       keep(null);
-      message = "Your password is ready. Sign in to your Kunky account.";
+      info = null;
+      tool = null;
       login();
     }
     if (f.dataset.form === "admin") {
